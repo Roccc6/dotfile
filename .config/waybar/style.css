@@ -1,0 +1,148 @@
+
+* {
+    font-family: "Maple Mono NF CN";
+    font-size: 13px;
+    font-weight: 800;
+    border: none;
+    border-radius: 0;
+}
+
+
+window#waybar {
+    background: rgba(8, 18, 34, 0.72);
+    color: #d7ecff;
+    border-bottom: 1px solid rgba(120, 190, 255, 0.18);
+}
+
+#workspaces,
+#window,
+#clock,
+#cpu,
+#memory,
+#disk,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+    background: rgba(25, 55, 88, 0.58);
+    color: #d7ecff;
+    padding: 4px 11px;
+    margin: 5px 3px;
+    border-radius: 14px;
+    border: 1px solid rgba(120, 190, 255, 0.16);
+}
+
+#workspaces button {
+    color: #9ecfff;
+    background: transparent;
+    padding: 2px 8px;
+    margin: 0 2px;
+    border-radius: 12px;
+}
+
+#workspaces button.active {
+    color: #081222;
+    background: linear-gradient(135deg, #7cc7ff, #4da3ff);
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background: rgba(92, 170, 255, 0.28);
+}
+
+#window {
+    color: #b9dcff;
+}
+
+#clock {
+    color: #ffffff;
+    background: rgba(42, 105, 160, 0.68);
+}
+
+#cpu {
+    color: #9ed8ff;
+}
+
+#memory {
+    color: #a8e6ff;
+}
+
+#disk {
+    color: #b4d4ff;
+}
+
+#pulseaudio {
+    color: #d2e9ff;
+}
+
+#network {
+    color: #8fd6ff;
+}
+
+#battery {
+    color: #b8f7d4;
+}
+
+#battery.warning {
+    color: #ffd479;
+}
+
+#battery.critical {
+    color: #ff8fa3;
+}
+
+#tray {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+
+
+#workspaces button {
+    color: #9ecfff;
+    background: transparent;
+    padding: 2px 9px;
+    margin: 0 2px;
+    border-radius: 999px;
+}
+
+#workspaces button.active {
+    color: #081222;
+    background: linear-gradient(135deg, #7cc7ff, #4da3ff);
+}
+
+#workspaces button.focused {
+    color: #081222;
+    background: linear-gradient(135deg, #7cc7ff, #4da3ff);
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background: rgba(92, 170, 255, 0.28);
+}
+
+#custom-clash {
+    background: rgba(25, 55, 88, 0.58);
+    color: #d7ecff;
+    padding: 4px 11px;
+    margin: 5px 3px;
+    border-radius: 14px;
+    border: 1px solid rgba(120, 190, 255, 0.16);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#custom-clash.on {
+    color: #e8f6ff;
+    background: rgba(18, 82, 142, 0.82);
+    border: 1px solid rgba(130, 205, 255, 0.42);
+    box-shadow: inset 0 0 8px rgba(60, 150, 230, 0.28),
+                0 0 8px rgba(70, 160, 255, 0.18);
+}
+
+
+
+#custom-clash.off {
+    color: #7f93aa;
+    background: rgba(25, 55, 88, 0.58);
+}

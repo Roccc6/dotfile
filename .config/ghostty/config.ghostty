@@ -1,0 +1,121 @@
+# ===============================
+# Ghostty config
+# File: ~/.config/ghostty/config
+# ===============================
+
+
+# ===============================
+# Font
+# ===============================
+
+font-family = "Maple Mono NF CN Medium"
+font-size = 16
+
+# 禁用斜体：让所有状态都使用非斜体
+font-style = "Regular"
+font-style-italic = "Regular"
+font-style-bold = "Bold"
+font-style-bold-italic = "Bold"
+
+# 连写与 Maple Mono 风格特性
+font-feature = liga
+font-feature = calt
+font-feature = ss01
+font-feature = ss02
+font-feature = ss03
+font-feature = ss04
+font-feature = ss05
+font-feature = cv01
+font-feature = cv61
+
+# ===============================
+# Theme / appearance
+# ===============================
+
+theme = Catppuccin Frappe
+
+# niri 下建议 0.88~0.95；太低会影响代码可读性
+background-opacity = 0.90
+background-blur = true
+
+
+
+# ===============================
+# Cursor
+# ===============================
+
+cursor-style = block
+cursor-style-blink = true
+cursor-opacity = 0.85
+
+
+# ===============================
+# Mouse & selection
+# ===============================
+
+mouse-hide-while-typing = true
+
+# 选中即复制到系统剪贴板
+copy-on-select = clipboard
+
+# 右键直接粘贴，适合 Linux 终端习惯
+right-click-action = paste
+
+# URL 识别
+link-url = true
+
+
+# ===============================
+# Scrollback
+# ===============================
+
+# 增加滚动历史，方便看训练日志、编译日志、报错信息
+scrollback-limit = 50000000
+
+
+# ===============================
+# Clipboard / security
+# ===============================
+
+# 粘贴多行命令时增加保护，避免误粘贴危险命令
+clipboard-paste-protection = true
+clipboard-paste-bracketed-safe = true
+
+
+# ===============================
+# Shell integration
+# ===============================
+
+
+# ===============================
+# Window behavior
+# ===============================
+
+# 关闭窗口前确认，防止误关正在跑实验的终端
+confirm-close-surface = true
+
+# 让窗口标题随 shell / 程序更新
+window-title-font-family = "Maple Mono NF CN Medium"
+
+# 如果你觉得 Ghostty 标题栏多余，可以尝试打开：
+# gtk-titlebar = false
+
+
+# ===============================
+# Keybindings
+# Ghostty 内部快捷键尽量使用 Ctrl+Shift，
+# Super 留给 niri，避免冲突。
+# ===============================
+
+# 复制 / 粘贴
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+
+
+
+# 重载配置
+keybind = ctrl+shift+comma=reload_config
+
+
+# 终端异常时重置
+keybind = ctrl+shift+r=reset

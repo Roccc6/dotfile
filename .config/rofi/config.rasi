@@ -1,0 +1,40 @@
+configuration {
+    modi: "drun,run,ssh,window";
+    show-icons: true;
+    terminal: "ghostty";
+    font: "Maple Mono NF CN 13";
+    
+    /* 搜索逻辑 */
+    matching: "fuzzy";
+    scroll-method: 0;
+    disable-history: false;
+    
+    /* 界面文案 */
+    display-drun: "󰀻 Apps";
+    display-run: " Run";
+    display-ssh: "󰣀 SSH";
+    display-window: "󱂬 Window";
+    sidebar-mode: true; 
+}
+
+/* 覆盖主题中的字体，确保使用你的 Maple Mono */
+* {
+    font: "Maple Mono NF CN 13";
+}
+
+/* --- 窗口放大自定义区 --- */
+window {
+    width: 50%;         /* 宽度调到屏幕的 45% */
+    border-radius: 15px; /* 圆角也调大一点，更有现代感 */
+}
+
+listview {
+    lines: 10;          /* 显示 10 行结果 */
+}
+
+element {
+    padding: 15px;      /* 让每一行更厚实 */
+}
+/* ----------------------- */
+
+@theme "/home/neopx/.local/share/rofi/themes/rounded-nord-dark.rasi"
