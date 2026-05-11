@@ -18,36 +18,19 @@ window#waybar {
 #window,
 #clock,
 #cpu,
-#memory,
+#backlight,
 #disk,
 #pulseaudio,
 #network,
 #battery,
-#tray {
+#tray,
+#custom-clash {
     background: rgba(25, 55, 88, 0.58);
     color: #d7ecff;
     padding: 4px 11px;
     margin: 5px 3px;
     border-radius: 14px;
     border: 1px solid rgba(120, 190, 255, 0.16);
-}
-
-#workspaces button {
-    color: #9ecfff;
-    background: transparent;
-    padding: 2px 8px;
-    margin: 0 2px;
-    border-radius: 12px;
-}
-
-#workspaces button.active {
-    color: #081222;
-    background: linear-gradient(135deg, #7cc7ff, #4da3ff);
-}
-
-#workspaces button:hover {
-    color: #ffffff;
-    background: rgba(92, 170, 255, 0.28);
 }
 
 #window {
@@ -63,8 +46,8 @@ window#waybar {
     color: #9ed8ff;
 }
 
-#memory {
-    color: #a8e6ff;
+#backlight {
+    color: #ffe6a7;
 }
 
 #disk {
@@ -122,13 +105,6 @@ window#waybar {
 }
 
 #custom-clash {
-    background: rgba(25, 55, 88, 0.58);
-    color: #d7ecff;
-    padding: 4px 11px;
-    margin: 5px 3px;
-    border-radius: 14px;
-    border: 1px solid rgba(120, 190, 255, 0.16);
-    font-size: 13px;
     font-weight: 500;
 }
 

@@ -1,7 +1,7 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 34,
+  "height": 48,
   "spacing": 8,
 
   "modules-left": [
@@ -15,9 +15,7 @@
 
   "modules-right": [
     "custom/clash",
-    "cpu",
-    "memory",
-    "disk",
+    "backlight",
     "pulseaudio",
     "network",
     "battery",
@@ -34,7 +32,7 @@
 
   "niri/window": {
     "format": "  {}",
-    "max-length": 45
+    "max-length": 32
   },
 
   "clock": {
@@ -47,8 +45,12 @@
     "tooltip": true
   },
 
-  "memory": {
-    "format": "  {}%"
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon}  {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "scroll-step": 5,
+    "min-brightness": 1
   },
 
   "disk": {
@@ -63,6 +65,7 @@
     "format-icons": {
       "default": ["", "", ""]
     },
+    "scroll-step": 5,
     "on-click": "pavucontrol"
   },
 
@@ -70,29 +73,33 @@
     "format-wifi": "  {essid}",
     "format-ethernet": "󰈀  wired",
     "format-disconnected": "󰖪  offline",
-    "tooltip-format": "{ifname}\n{ipaddr}",
+    "tooltip-format": "{ifname}\n{ipaddr}\nSignal: {signalStrength}%",
     "on-click": "nm-connection-editor"
   },
 
   "battery": {
+    "bat": "BAT1",
+    "adapter": "ACAD",
     "format": "{icon}  {capacity}%",
     "format-charging": "󰂄  {capacity}%",
+    "format-full": "󰂄  {capacity}%",
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
   },
 
-
-"custom/clash": {
-  "format": "{}",
-  "return-type": "json",
-  "interval": 1,
-  "exec": "bash -lc 'if ss -ltn | grep -q \":7890 \"; then echo \"{\\\"text\\\":\\\"😼  Proxy\\\",\\\"class\\\":\\\"on\\\",\\\"tooltip\\\":\\\"Clash Proxy: ON\\\"}\"; else echo \"{\\\"text\\\":\\\"󰒅  Proxy\\\",\\\"class\\\":\\\"off\\\",\\\"tooltip\\\":\\\"Clash Proxy: OFF\\\"}\"; fi'",
-  "on-click": "bash -lc 'if ss -ltn | grep -q \":7890 \"; then /home/neopx/.local/bin/clash-toggle.sh off; else /home/neopx/.local/bin/clash-toggle.sh on; fi'"
-},
+  "custom/clash": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": 3,
+    "exec": "/home/neopx/.config/waybar/scripts/clash-status.sh",
+    "on-click": "bash -lc 'if ss -ltn | grep -q \":7890 \"; then /home/neopx/.config/waybar/scripts/clash-toggle.sh off; else /home/neopx/.config/waybar/scripts/clash-toggle.sh on; fi'"
+  },
 
   "tray": {
     "icon-size": 16,
     "spacing": 8
   }
 }
-
-
