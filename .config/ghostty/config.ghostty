@@ -32,13 +32,12 @@ font-feature = cv61
 # Theme / appearance
 # ===============================
 
-theme = Catppuccin Frappe
+theme = Catppuccin Mocha
 
 # niri 下建议 0.88~0.95；太低会影响代码可读性
-background-opacity = 0.90
-background-blur = true
-
-
+background-opacity = 0.82
+background-blur = 26
+background = 1e1e2e
 
 # ===============================
 # Cursor
@@ -98,7 +97,7 @@ confirm-close-surface = true
 window-title-font-family = "Maple Mono NF CN Medium"
 
 # 如果你觉得 Ghostty 标题栏多余，可以尝试打开：
-# gtk-titlebar = false
+gtk-titlebar = false
 
 
 # ===============================

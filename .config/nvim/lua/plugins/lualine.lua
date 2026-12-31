@@ -1,34 +1,41 @@
-vim.pack.add({
-  { src = 'https://github.com/nvim-lualine/lualine.nvim' },
-  { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
-}, { confirm = false })
+local function listed_buffer_count()
+  local count = 0
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.bo[bufnr].buflisted then
+      count = count + 1
+    end
+  end
+  return "buf " .. count
+end
 
-require('lualine').setup({
+require("lualine").setup({
   options = {
-    theme = 'catppuccin-nvim',
+    theme = "catppuccin-mocha",
+    icons_enabled = false,
     globalstatus = true,
-    section_separators = '',
-    component_separators = '',
+    section_separators = "",
+    component_separators = "",
+    disabled_filetypes = {
+      statusline = { "netrw" },
+    },
   },
   sections = {
-    lualine_a = { 'mode' },
-    lualine_b = { 'branch', 'diff' },
+    lualine_a = { "mode" },
+    lualine_b = { "branch", "diff" },
     lualine_c = {
       {
-        'filename',
+        "filename",
         path = 1,
       },
     },
     lualine_x = {
       {
-        'diagnostics',
-        sources = { 'nvim_diagnostic' },
+        "diagnostics",
+        sources = { "nvim_diagnostic" },
       },
-      'filetype',
-      'encoding',
-      'fileformat',
+      "filetype",
     },
-    lualine_y = { 'progress' },
-    lualine_z = { 'location' },
+    lualine_y = { listed_buffer_count, "progress" },
+    lualine_z = { "location" },
   },
 })

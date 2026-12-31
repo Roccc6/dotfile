@@ -1,124 +1,233 @@
+/* ==========================================================================
+   Waybar · Catppuccin Mocha — 悬浮胶囊岛
+   --------------------------------------------------------------------------
+   结构：栏体透明，左 / 中 / 右三个 .modules-* 容器各自成一块圆角"岛"，
+         岛内模块不带底色，只在悬停时浮现淡色药丸。
+   调色板：@import 的 mocha.css（保持上游文件不被修改）
+   几何：栏高 42px = 5px 上边距 + 32px 岛 + 5px 下边距
+   ========================================================================== */
 
+@import "mocha.css";
+
+/* 字体：全局统一（含托盘菜单，与桌面字体保持一致） */
 * {
     font-family: "Maple Mono NF CN";
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
+}
+
+/* 尺寸/边框重置：刻意排除菜单相关节点。
+   原因：min-height: 0 会把 GTK 的 check / radio 指示器压成 0 高度（勾选对号消失），
+   border: none 会抹掉指示器的方框。托盘菜单（Clash、fcitx5 等）应保持系统主题原貌。 */
+*:not(menu):not(menuitem):not(check):not(radio) {
+    min-height: 0;
     border: none;
     border-radius: 0;
 }
 
-
+/* ── 栏体：完全透明，壁纸直接透上来 ─────────────────────────────────── */
 window#waybar {
-    background: rgba(8, 18, 34, 0.72);
-    color: #d7ecff;
-    border-bottom: 1px solid rgba(120, 190, 255, 0.18);
+    background: transparent;
+    color: @text;
+    border: none;
 }
 
+/* ── 三个岛 ─────────────────────────────────────────────────────────── */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(24, 24, 37, 0.72);        /* @mantle 72% */
+    border: 1px solid rgba(88, 91, 112, 0.38); /* @surface2 38% */
+    border-radius: 14px;
+    padding: 0 5px;
+    margin: 5px 0;
+}
+
+.modules-left  { margin-left: 8px; }
+.modules-right { margin-right: 8px; }
+
+/* ── 岛内模块：无底色，只有强调色 + 悬停药丸 ───────────────────────── */
 #workspaces,
 #window,
 #clock,
-#cpu,
 #backlight,
-#disk,
+#wireplumber,
 #pulseaudio,
 #network,
+#bluetooth,
 #battery,
 #tray,
-#custom-clash {
-    background: rgba(25, 55, 88, 0.58);
-    color: #d7ecff;
-    padding: 4px 11px;
-    margin: 5px 3px;
-    border-radius: 14px;
-    border: 1px solid rgba(120, 190, 255, 0.16);
+#custom-power {
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 0 8px;
+    margin: 3px 0;
+    transition: background 140ms ease, color 140ms ease;
 }
 
-#window {
-    color: #b9dcff;
+#backlight:hover,
+#wireplumber:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover {
+    background: rgba(205, 214, 244, 0.10);     /* @text 10% */
 }
 
-#clock {
-    color: #ffffff;
-    background: rgba(42, 105, 160, 0.68);
+/* ── 工作区 ─────────────────────────────────────────────────────────── */
+#workspaces {
+    padding: 0 2px;
 }
-
-#cpu {
-    color: #9ed8ff;
-}
-
-#backlight {
-    color: #ffe6a7;
-}
-
-#disk {
-    color: #b4d4ff;
-}
-
-#pulseaudio {
-    color: #d2e9ff;
-}
-
-#network {
-    color: #8fd6ff;
-}
-
-#battery {
-    color: #b8f7d4;
-}
-
-#battery.warning {
-    color: #ffd479;
-}
-
-#battery.critical {
-    color: #ff8fa3;
-}
-
-#tray {
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
-
 
 #workspaces button {
-    color: #9ecfff;
+    color: @overlay1;
     background: transparent;
-    padding: 2px 9px;
-    margin: 0 2px;
-    border-radius: 999px;
+    padding: 0 7px;
+    margin: 0 1px;
+    border-radius: 8px;
+    transition: background 140ms ease, color 140ms ease;
 }
 
+/* 空工作区先染色，随后被 .focused / .active 覆盖（同级特异度，后写者胜） */
+#workspaces button.empty {
+    color: @overlay0;
+}
+
+#workspaces button.focused,
 #workspaces button.active {
-    color: #081222;
-    background: linear-gradient(135deg, #7cc7ff, #4da3ff);
+    color: @crust;
+    background: @lavender;
 }
 
-#workspaces button.focused {
-    color: #081222;
-    background: linear-gradient(135deg, #7cc7ff, #4da3ff);
+#workspaces button.urgent {
+    color: @red;
 }
 
 #workspaces button:hover {
-    color: #ffffff;
-    background: rgba(92, 170, 255, 0.28);
+    color: @text;
+    background: rgba(180, 190, 254, 0.16);     /* @lavender 16% */
 }
 
-#custom-clash {
-    font-weight: 500;
+/* ── 窗口标题 ───────────────────────────────────────────────────────── */
+#window {
+    color: @subtext1;
+    padding: 0 9px;
 }
 
-#custom-clash.on {
-    color: #e8f6ff;
-    background: rgba(18, 82, 142, 0.82);
-    border: 1px solid rgba(130, 205, 255, 0.42);
-    box-shadow: inset 0 0 8px rgba(60, 150, 230, 0.28),
-                0 0 8px rgba(70, 160, 255, 0.18);
+#window.empty {
+    color: @overlay0;
 }
 
+/* ── 时钟 ───────────────────────────────────────────────────────────── */
+#clock {
+    color: @rosewater;
+    padding: 0 10px;
+}
 
+/* ── 亮度 ───────────────────────────────────────────────────────────── */
+#backlight {
+    color: @yellow;
+}
 
-#custom-clash.off {
-    color: #7f93aa;
-    background: rgba(25, 55, 88, 0.58);
+/* ── 音量（wireplumber，同时兼容 pulseaudio 以便回滚）───────────────── */
+#wireplumber,
+#pulseaudio {
+    color: @mauve;
+}
+
+#wireplumber.muted,
+#pulseaudio.muted {
+    color: @overlay0;
+}
+
+/* ── 网络 ───────────────────────────────────────────────────────────── */
+#network {
+    color: @sapphire;
+}
+
+#network.ethernet {
+    color: @teal;
+}
+
+#network.linked {
+    color: @yellow;
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+/* ── 蓝牙 ───────────────────────────────────────────────────────────── */
+/* 沿用与工作区相同的语义：lavender=已连接，灰色=开着但没连，更暗=已关闭 */
+#bluetooth {
+    color: @overlay1;
+}
+
+#bluetooth.connected {
+    color: @lavender;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @overlay0;
+}
+
+/* ── 电池 ───────────────────────────────────────────────────────────── */
+#battery {
+    color: @green;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @teal;
+}
+
+#battery.warning:not(.charging) {
+    color: @peach;
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    font-weight: 800;
+}
+
+/* ── 托盘 ───────────────────────────────────────────────────────────── */
+#tray {
+    padding: 0 6px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* 注意：刻意不给 #tray menu / menuitem 写样式。
+   托盘菜单（fcitx5、Clash 等）由各应用经 libdbusmenu 提供，保持系统 GTK 主题原貌。
+   若强行改 menu 背景而不改文字色，在 Adwaita 浅色主题下会出现深色字压深色底的不可读菜单。 */
+
+/* ── 电源按钮 ───────────────────────────────────────────────────────── */
+#custom-power {
+    color: @red;
+    padding: 0 10px;
+}
+
+#custom-power:hover {
+    color: @red;
+    background: rgba(243, 139, 168, 0.16);     /* @red 16% */
+}
+
+/* ── 悬浮提示 ───────────────────────────────────────────────────────── */
+tooltip {
+    background: rgba(24, 24, 37, 0.96);
+    border: 1px solid @surface1;
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+tooltip label {
+    color: @text;
 }

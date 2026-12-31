@@ -8,12 +8,8 @@ return {
   },
   settings = {
     gopls = {
-      gofumpt = true,
-      staticcheck = true,
-      analyses = {
-        unusedparams = true,
-        shadow = true,
-      },
+      -- Keep background analysis modest; use standard gofmt via Conform.
+      staticcheck = false,
     },
   },
 }

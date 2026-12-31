@@ -1,9 +1,15 @@
+// Waybar · Catppuccin Mocha 悬浮胶囊岛
+// 视觉细节全在 style.css；本文件只负责模块、格式串与交互。
+// 调色板参考：同目录 mocha.css（未被修改）
 {
+  // ── 几何 ───────────────────────────────────────────────
+  // 栏高 42：CSS 里三个岛上下各留 5px 边距，岛本体 32px
   "layer": "top",
   "position": "top",
-  "height": 48,
-  "spacing": 8,
+  "height": 42,
+  "spacing": 4,
 
+  // ── 模块布局（左 / 中 / 右 三个岛）─────────────────────
   "modules-left": [
     "niri/workspaces",
     "niri/window"
@@ -14,19 +20,24 @@
   ],
 
   "modules-right": [
-    "custom/clash",
     "backlight",
-    "pulseaudio",
+    "wireplumber",
     "network",
+    "bluetooth",
     "battery",
-    "tray"
+    "tray",
+    "custom/power"
   ],
 
+  // ── 左岛：工作区 + 窗口标题 ────────────────────────────
   "niri/workspaces": {
+    // focused = 当前工作区；active = 在本输出可见；empty = 空工作区
     "format": "{icon}",
     "format-icons": {
+      "focused": "",
       "active": "",
-      "default": ""
+      "default": "",
+      "empty": ""
     }
   },
 
@@ -35,16 +46,14 @@
     "max-length": 32
   },
 
+  // ── 中岛：时钟（右键切换 完整日期 / 仅时间）────────────
   "clock": {
     "format": "  {:%Y-%m-%d  %a  %H:%M}",
+    "format-alt": "  {:%H:%M}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
 
-  "cpu": {
-    "format": "  {usage}%",
-    "tooltip": true
-  },
-
+  // ── 右岛：亮度 / 音量 / 网络 / 电池 / 托盘 / 电源 ──────
   "backlight": {
     "device": "intel_backlight",
     "format": "{icon}  {percent}%",
@@ -53,33 +62,53 @@
     "min-brightness": 1
   },
 
-  "disk": {
-    "interval": 30,
-    "format": "  {percentage_used}%",
-    "path": "/"
-  },
-
-  "pulseaudio": {
+  "wireplumber": {
     "format": "{icon}  {volume}%",
-    "format-muted": "  muted",
-    "format-icons": {
-      "default": ["", "", ""]
-    },
+    "format-muted": "󰖁  muted",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
     "scroll-step": 5,
-    "on-click": "pavucontrol"
+    "tooltip-format": "{node_name}",
+    "on-click": "pavucontrol",
+    // 右键静音切换（pavucontrol 交给左键）
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
   "network": {
-    "format-wifi": "  {essid}",
+    "format-wifi": "󰖩  {essid}",
     "format-ethernet": "󰈀  wired",
+    "format-linked": "󰖩  no ip",
     "format-disconnected": "󰖪  offline",
-    "tooltip-format": "{ifname}\n{ipaddr}\nSignal: {signalStrength}%",
-    "on-click": "nm-connection-editor"
+    "tooltip-format-wifi": "{essid}\n{ipaddr}\n信号 {signalStrength}%",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+    "tooltip-format-disconnected": "已断开"
+  },
+
+  "bluetooth": {
+    "format": "{icon}",
+    "format-on": "{icon}",
+    "format-off": "{icon}",
+    // 没有任何蓝牙控制器时，空 format 会让整个模块隐藏
+    "format-disabled": "",
+    "format-connected": "{icon}  {device_alias}",
+    "format-connected-battery": "{icon}  {device_alias}  {device_battery_percentage}%",
+    "format-icons": {
+      "on": "󰂯",
+      "connected": "󰂱",
+      "off": "󰂲",
+      "disabled": "󰂲",
+      "default": "󰂯"
+    },
+    "tooltip-format": "{controller_alias}  {controller_address}\n已连接 {num_connections} 个设备",
+    "tooltip-format-connected": "{controller_alias}\n\n已连接：\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "  {device_alias}  {device_address}",
+    "tooltip-format-enumerate-connected-battery": "  {device_alias}  {device_address}  {device_battery_percentage}%",
+    "on-click": "blueman-manager"
   },
 
   "battery": {
     "bat": "BAT1",
     "adapter": "ACAD",
+    "interval": 30,
     "format": "{icon}  {capacity}%",
     "format-charging": "󰂄  {capacity}%",
     "format-full": "󰂄  {capacity}%",
@@ -90,16 +119,15 @@
     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
   },
 
-  "custom/clash": {
-    "format": "{}",
-    "return-type": "json",
-    "interval": 3,
-    "exec": "/home/neopx/.config/waybar/scripts/clash-status.sh",
-    "on-click": "bash -lc 'if ss -ltn | grep -q \":7890 \"; then /home/neopx/.config/waybar/scripts/clash-toggle.sh off; else /home/neopx/.config/waybar/scripts/clash-toggle.sh on; fi'"
-  },
-
   "tray": {
     "icon-size": 16,
     "spacing": 8
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "电源菜单",
+    "on-click": "/home/neopx/.config/waybar/scripts/power-menu.sh"
   }
 }

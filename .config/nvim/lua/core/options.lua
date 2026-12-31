@@ -1,32 +1,48 @@
--- Hint: use `:h <option>` to figure out the meaning if needed
-vim.opt.clipboard = 'unnamedplus' -- use system clipboard
-vim.opt.completeopt = { 'menu', 'menuone','noinsert','popup' }
-vim.opt.mouse = 'a' -- allow the mouse to be used in nvim
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+vim.g.netrw_banner = 0
+vim.g.netrw_liststyle = 3
+vim.g.netrw_keepdir = 1
 
--- Tab
-vim.opt.tabstop = 4 -- number of visual spaces per TAB
-vim.opt.softtabstop = 4 -- number of spaces in tab when editing
-vim.opt.shiftwidth = 4 -- insert 4 spaces on a tab
-vim.opt.expandtab = true -- tabs are spaces, mainly because of Python
+local opt = vim.opt
 
--- UI config
-vim.opt.number = true -- show absolute number
-vim.opt.relativenumber = true -- add numbers to each line on the left side
-vim.opt.cursorline = true -- highlight cursor line underneath the cursor horizontally
-vim.opt.splitbelow = true -- open new vertical split bottom
-vim.opt.splitright = true -- open new horizontal splits right
-vim.opt.termguicolors = true -- enable 24-bit RGB color in the TUI
-vim.opt.showmode = false -- we are experienced, wo don't need the "-- INSERT --" mode hint
-vim.cmd("syntax enable")
-vim.cmd("filetype plugin indent on")
--- Searching
-vim.opt.incsearch = true -- search as characters are entered
-vim.opt.hlsearch = false -- do not highlight matches
-vim.opt.ignorecase = true -- ignore case in searches by default
-vim.opt.smartcase = true -- but make it case sensitive if an uppercase is entered
+opt.autoread = true
+opt.backup = false
+opt.clipboard = "unnamedplus"
+opt.completeopt = { "menu", "menuone", "noselect", "popup" }
+opt.cursorline = true
+opt.expandtab = true
+opt.fileencoding = "utf-8"
+opt.hidden = true
+opt.ignorecase = true
+opt.inccommand = "split"
+opt.incsearch = true
+opt.laststatus = 3
+opt.linebreak = true
+opt.mouse = "a"
+opt.number = true
+opt.pumheight = 8
+opt.relativenumber = true
+opt.path:append("**")
+opt.scrolloff = 6
+opt.shiftwidth = 4
+opt.showmode = false
+opt.sidescrolloff = 8
+opt.signcolumn = "yes"
+opt.smartcase = true
+opt.smartindent = true
+opt.softtabstop = 4
+opt.splitbelow = true
+opt.splitright = true
+opt.swapfile = false
+opt.tabstop = 4
+opt.termguicolors = true
+opt.winborder = "rounded"
+opt.undofile = true
+opt.updatetime = 250
+opt.wildignore:append({ "*/.git/*", "*/node_modules/*", "*/dist/*", "*/build/*", "*/target/*" })
+opt.wildmenu = true
+opt.wrap = false
 
--- Scroll
-vim.opt.scrolloff = 8
-vim.opt.sidescrolloff = 8
-vim.opt.smartindent = true
-vim.opt.wrap = false
+vim.cmd.filetype("plugin", "indent", "on")
+vim.cmd.syntax("enable")

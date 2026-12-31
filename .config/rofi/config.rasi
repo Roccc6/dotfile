@@ -7,14 +7,22 @@ configuration {
     /* 搜索逻辑 */
     matching: "fuzzy";
     scroll-method: 0;
+    tokenize: true;
     disable-history: false;
-    
+    sort: true;
+    sorting-method: "normal";
     /* 界面文案 */
     display-drun: "󰀻 Apps";
     display-run: " Run";
     display-ssh: "󰣀 SSH";
     display-window: "󱂬 Window";
     sidebar-mode: true; 
+     /* drun 应用搜索字段 */
+    drun-match-fields: "name,generic,keywords";
+
+    /* 显示格式 */
+    drun-display-format: "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
+
 }
 
 /* 覆盖主题中的字体，确保使用你的 Maple Mono */
@@ -37,4 +45,4 @@ element {
 }
 /* ----------------------- */
 
-@theme "/home/neopx/.local/share/rofi/themes/rounded-nord-dark.rasi"
+@theme "/home/neopx/.local/share/rofi/themes/rounded-mocha-dark.rasi"
